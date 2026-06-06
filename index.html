@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>I Love You Eepy Sayang 💙</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@600&display=swap" rel="stylesheet">
+
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    body {
+        min-height: 100vh;
+        background: linear-gradient(135deg, #f2f9ff, #dbefff, #c4e4ff);
+        font-family: 'Poppins', sans-serif;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        overflow: hidden;
+        position: relative;
+    }
+
+    /* Pola background soft dots */
+    body::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background-image: radial-gradient(#9bcaff 1.5px, transparent 1.5px);
+        background-size: 40px 40px;
+        opacity: 0.35;
+        pointer-events: none;
+    }
+
+    /* Tulisan estetik lurus kesamping dengan white-space: nowrap */
+    .title {
+        font-family: 'Dancing Script', cursive;
+        font-size: 3.8rem; /* Sedikit dikecilkan agar muat satu baris lurus */
+        color: #ffffff;
+        text-align: center;
+        white-space: nowrap; /* Memaksa teks tetap lurus ke samping */
+        margin-bottom: 30px;
+        z-index: 10;
+        
+        /* Efek shadow berlapis agar sangat mudah dibaca */
+        text-shadow: 
+            3px 3px 0px #5296ed,
+            -1px -1px 0px #5296ed,
+            1px -1px 0px #5296ed,
+            -1px 1px 0px #5296ed,
+            0 10px 25px rgba(82, 150, 237, 0.5);
+            
+        animation: pulseText 3s infinite alternate ease-in-out;
+    }
+
+    /* Responsif untuk layar HP kecil agar tulisan tidak kepotong */
+    @media (max-width: 480px) {
+        .title {
+            font-size: 2.5rem;
+        }
+    }
+
+    .bouquet-wrapper {
+        position: relative;
+        z-index: 10;
+        width: 480px;
+        max-width: 85vw;
+        display: flex;
+        justify-content: center;
+        animation: float 4s ease-in-out infinite;
+    }
+
+    #bouquet {
+        width: 100%;
+        height: auto;
+        filter: drop-shadow(0 20px 30px rgba(82, 150, 237, 0.35));
+    }
+
+    .controls {
+        margin-top: 35px;
+        z-index: 10;
+    }
+
+    /* Desain tombol download mewah */
+    .btn-download {
+        font-family: 'Poppins', sans-serif;
+        border: none;
+        outline: none;
+        padding: 14px 35px;
+        border-radius: 50px;
+        background: #ffffff;
+        color: #5296ed;
+        font-size: 1.05rem;
+        font-weight: 600;
+        cursor: pointer;
+        box-shadow: 0 10px 25px rgba(82, 150, 237, 0.3);
+        transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+
+    .btn-download:hover {
+        transform: translateY(-5px) scale(1.03);
+        box-shadow: 0 15px 30px rgba(82, 150, 237, 0.45);
+        background: #fdfeff;
+        color: #3b84e3;
+    }
+
+    .btn-download:active {
+        transform: translateY(-1px) scale(1);
+    }
+
+    /* Sparkles */
+    .sparkle {
+        position: absolute;
+        color: #ffe082; 
+        font-size: 32px;
+        animation: blink 2.5s infinite ease-in-out;
+        z-index: 5;
+        text-shadow: 0 0 12px rgba(255, 224, 130, 0.8);
+    }
+
+    .s1 { top: 15%; left: 18%; animation-delay: 0s; }
+    .s2 { top: 28%; right: 18%; animation-delay: 0.6s; font-size: 22px; }
+    .s3 { bottom: 22%; left: 12%; animation-delay: 1.2s; font-size: 26px; }
+    .s4 { bottom: 28%; right: 15%; animation-delay: 1.8s; }
+
+    /* --- ANIMASI --- */
+    @keyframes float {
+        0%, 100% { transform: translateY(0); }
+        50% { transform: translateY(-15px); }
+    }
+
+    @keyframes blink {
+        0%, 100% { opacity: 0.2; transform: scale(0.8) rotate(0deg); }
+        50% { opacity: 1; transform: scale(1.25) rotate(20deg); }
+    }
+
+    @keyframes pulseText {
+        0% { transform: scale(1); }
+        100% { transform: scale(1.02); }
+    }
+</style>
+</head>
+<body>
+
+    <div class="sparkle s1">✦</div>
+    <div class="sparkle s2">✦</div>
+    <div class="sparkle s3">✦</div>
+    <div class="sparkle s4">✦</div>
+
+    <h1 class="title">i love you eepy sayang</h1>
+
+    <div class="bouquet-wrapper">
+        <img id="bouquet" src="buket.png" alt="Bouquet">
+    </div>
+
+    <div class="controls">
+        <button onclick="forceDownload()" class="btn-download">
+            Download Bouquet 💌
+        </button>
+    </div>
+
+<script>
+    function forceDownload() {
+        fetch('buket.png')
+            .then(response => {
+                if (!response.ok) {
+                    throw new Error('File tidak ditemukan');
+                }
+                return response.blob();
+            })
+            .then(blob => {
+                const url = window.URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.style.display = 'none';
+                a.href = url;
+                a.download = 'buket-eepy-sayang.png';
+                
+                document.body.appendChild(a);
+                a.click();
+                
+                window.URL.revokeObjectURL(url);
+                document.body.removeChild(a);
+            })
+            .catch(err => {
+                console.error(err);
+                alert("Waduh, file 'buket.png' tidak terbaca. Pastikan file fotonya sudah ada di folder yang sama dengan file HTML ini, ya! 💙");
+            });
+    }
+</script>
+
+</body>
+</html>
